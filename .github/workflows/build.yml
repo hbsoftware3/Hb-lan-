@@ -1,0 +1,18 @@
+name: Build PKG
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o HB_AutoLAN_v1_2_source.zip
+      - uses: OpenOrbis/toolchain-action@main
+        with:
+          command: cd HB_AutoLAN_v1.2 && export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 && make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HB-AutoLAN-PKG
+          path: HB_AutoLAN_v1.2/*.pkg
+          if-no-files-found: error
